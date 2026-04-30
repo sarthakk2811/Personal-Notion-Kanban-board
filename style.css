@@ -1,0 +1,266 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', sans-serif;
+}
+
+body{
+    background:#1b1815;
+    color:#e8e1d9;
+    min-height:100vh;
+}
+
+/* NAVBAR */
+
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 40px;
+    background:#2a241f;
+    border-bottom:3px solid #6b4f37;
+}
+
+nav .left{
+    font-size:22px;
+    font-weight:700;
+    letter-spacing:2px;
+    color:#d6b98c;
+}
+
+nav button{
+    padding:10px 18px;
+    border:none;
+    border-radius:8px;
+    background:#6b4f37;
+    color:white;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.25s;
+}
+
+nav button:hover{
+    background:#8a674a;
+    transform:translateY(-2px);
+}
+
+/* BOARD */
+
+.board{
+    display:flex;
+    gap:25px;
+    padding:40px;
+}
+
+/* COLUMNS */
+
+.task-column{
+    flex:1;
+    background:#26211c;
+    border-radius:30px;
+    padding:20px;
+    min-height:450px;
+    box-shadow:0 10px 20px rgba(0,0,0,0.35);
+    border-top:5px solid #6b4f37;
+    cursor: grab;
+}
+.task-column.hover{
+    background:#3a322b;
+    border:2px dashed #b08968;
+}
+
+/* HEADINGS */
+
+.heading{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.heading .left{
+    font-size:18px;
+    font-weight:600;
+}
+
+.heading .right{
+    background:#3a322b;
+    padding:4px 10px;
+    border-radius:20px;
+    font-size:13px;
+}
+
+/* TASK CARD */
+
+.task{
+    background:#312a24;
+    padding:14px;
+    border-radius:10px;
+    margin-bottom:14px;
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+
+    border:1px solid #4a3f36; /* subtle boundary */
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border 0.25s ease,
+        background 0.25s ease;
+}
+
+/* POPUP + BORDER EFFECT */
+
+.task:hover{
+    transform:translateY(-6px) scale(1.02);
+    background:#3b332c;
+
+    border:1px solid #b08968;
+
+    box-shadow:
+        0 12px 24px rgba(0,0,0,0.5),
+        0 0 0 1px rgba(176,137,104,0.3);
+}
+
+/* TASK TITLE */
+
+.task h1{
+    font-size:16px;
+    font-weight:600;
+    color:#f0e6dc;
+}
+
+/* TASK DESCRIPTION */
+
+.task p{
+    font-size:13px;
+    color:#cfc3b6;
+    line-height:1.4;
+}
+
+/* DELETE BUTTON */
+
+.task button{
+    align-self:flex-start;
+    margin-top:6px;
+    padding:5px 10px;
+    font-size:12px;
+    border:none;
+    border-radius:6px;
+    background:#7a3e3e;
+    color:white;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+.task button:hover{
+    background:#a94f4f;
+}
+
+/* COLUMN ACCENT COLORS */
+
+.task-column:nth-child(1){
+    border-top:5px solid #8b5e34;
+}
+
+.task-column:nth-child(2){
+    border-top:5px solid #a67c52;
+}
+
+.task-column:nth-child(3){
+    border-top:5px solid #d6b98c;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+.board{
+    flex-direction:column;
+}
+
+}
+/* MODAL BACKGROUND */
+
+.modal{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100vh;
+    background:rgba(0,0,0,0.6);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    opacity:0;
+    pointer-events:none;
+    transition:0.25s;
+}
+
+/* SHOW MODAL */
+
+.modal.show{
+    opacity:1;
+    pointer-events:auto;
+}
+
+/* MODAL BOX */
+
+.modal-content{
+    background:#26211c;
+    padding:25px;
+    width:320px;
+    border-radius:12px;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+/* INPUTS */
+
+.modal-content input,
+.modal-content textarea{
+
+    background:#312a24;
+    border:none;
+    padding:10px;
+    border-radius:6px;
+    color:white;
+}
+
+.modal-content textarea{
+    resize:none;
+    height:80px;
+}
+
+/* BUTTONS */
+
+.modal-buttons{
+    display:flex;
+    gap:10px;
+}
+
+.modal-buttons button{
+    flex:1;
+    padding:8px;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+#createTask{
+    background:#6b4f37;
+    color:white;
+}
+
+#closeModal{
+    background:#444;
+    color:white;
+}
+.heading .left{
+    border-bottom:2px solid #b08968;
+    padding-bottom:4px;
+}
